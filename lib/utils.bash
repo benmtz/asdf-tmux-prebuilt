@@ -38,8 +38,10 @@ download_release() {
 	version="$1"
 	filename="$2"
 
-	# TODO: Adapt the release URL convention for tmux-prebuilt
-	url="$GH_REPO/archive/v${version}.tar.gz"
+	os=$(uname -s | sed 's/Darwin/macos/; s/Linux/linux/')
+	arch=$(uname -m | sed 's/aarch64/arm64/')
+
+	url="$GH_REPO/releases/download/v${version}/tmux-${version}-${os}-${arch}.tar.gz"
 
 	echo "* Downloading $TOOL_NAME release $version..."
 	curl "${curl_opts[@]}" -o "$filename" -C - "$url" || fail "Could not download $url"
