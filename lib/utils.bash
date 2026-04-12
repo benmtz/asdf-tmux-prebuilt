@@ -2,10 +2,9 @@
 
 set -euo pipefail
 
-# TODO: Ensure this is the correct GitHub homepage where releases can be downloaded for tmux-prebuilt.
 GH_REPO="https://github.com/tmux/tmux-builds"
-TOOL_NAME="tmux-prebuilt"
-TOOL_TEST="tmux --help"
+TOOL_NAME="tmux"
+TOOL_TEST="tmux -V"
 
 fail() {
 	echo -e "asdf-$TOOL_NAME: $*"
